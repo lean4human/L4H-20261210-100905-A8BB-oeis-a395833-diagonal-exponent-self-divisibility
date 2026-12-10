@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The series begins in degree zero, as confirmed by OEIS OFFSET 0,3 and the displayed expansion. The quantified conclusion begins in degree one.",
+      "clause": "integer-generating-series",
+      "conclusion": "The final divisibility assertion concerns the integer coefficient of the same A. Uniqueness of the normalized solution makes this universal formulation equivalent to the specified sequence.",
+      "definitions": "The coefficient a(n) is PowerSeries.coeff n A for A : PowerSeries ℤ, which is the ordinary formal series with integer coefficients written in the manuscript.",
+      "dependencies": "PowerSeries ℤ and coefficient extraction are supplied by Mathlib. The fixed construction module NegativePowerDiagonalModPrime supplies existence and uniqueness for source identification.",
+      "hypotheses": "The target imposes the two initial coefficients and the entire degree-dependent vanishing equation after introducing A. The archived examples and PARI program identify this normalized series.",
+      "nonvacuity": "Generating_equation at parameter 3 supplies a series with both initial coefficients equal to one and the required equation. Generating_unique identifies every admissible series with it.",
+      "quantifiers": "The source specifies a normalized generating series with coefficients indexed by nonnegative integers. Lean ranges over every integer formal power series satisfying its normalization and diagonal equation.",
+      "scope_and_credit": "Hanna specifies OEIS A395833 in its heading and examples. The formalization expresses the same normalized series as an arbitrary admissible A, using the identification established by TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero is used to normalize the inverse and is outside the claimed index range. Index one is normalized and the proposed divisor there equals one.",
+      "clause": "normalization",
+      "conclusion": "The divisibility claim applies to every series with these two normalizing equalities and the diagonal hypothesis. The coefficient a(1) is therefore one.",
+      "definitions": "PowerSeries.coeff 0 A is A(0), and PowerSeries.coeff 1 A is the linear coefficient a(1) in the ordinary generating series. Both are integers.",
+      "dependencies": "The coefficient at degree zero equals the constant term, so the normalization supplies the unit constant term for the formal inverse. The Mathlib inverse and substitution definitions use this condition.",
+      "hypotheses": "The source example starts with 1 + x, and the PARI program initializes A=[1, 1]. The manuscript records both values and Lean requires both equalities separately.",
+      "nonvacuity": "The fixed generating_equation declaration gives the two equalities simultaneously at parameter 3, together with the remaining diagonal condition required by the target.",
+      "quantifiers": "For every admissible A, the coefficients at precisely the natural indices 0 and 1 are fixed before the diagonal hypothesis is introduced.",
+      "scope_and_credit": "The OEIS EXAMPLE and PROG sections support the explicit normalization. The independent TrureTuring construction at parameter 3 verifies the existence of the normalized series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=2 the exponent is three and the second extracted coefficient vanishes. The equation is required from n=2 onward, leaving the two initial coefficients to the stated normalization.",
+      "clause": "vanishing-diagonal",
+      "conclusion": "Lean asserts equality to the integer zero at each degree n greater than one, exactly the defining vanishing diagonal in OEIS A395833, with no fixed truncation of the series.",
+      "definitions": "PowerSeries.X * PowerSeries.invOfUnit A 1 ^ (2 * n - 1) is the formal argument x/A(x)^(2n−1). A.subst composes A with that argument and PowerSeries.coeff n extracts the nth coefficient.",
+      "dependencies": "Mathlib PowerSeries.Substitution and PowerSeries.Inverse provide composition and inverse powers. The fixed generating_unique declaration at lines 212–217 identifies the normalized solution using precisely this equation.",
+      "hypotheses": "The required constant coefficient one makes the formal inverse valid. The substitution argument has zero constant coefficient because of the factor X, and the exponent is the prescribed positive integer at each allowed n.",
+      "nonvacuity": "The fixed generating_equation for parameter 3 establishes the full diagonal condition, since (3−1)(n−1)+1=2n−1 whenever n>1. Its initial coefficient statements provide the rest of the hypotheses.",
+      "quantifiers": "The original heading and both translations require the nth extracted coefficient to vanish for every integer n greater than one. Natural indices with 1 < n have exactly that range.",
+      "scope_and_credit": "OEIS A395833 heading line 131 and EXAMPLE line 268 give the degree-dependent exponent 2n−1. Hanna supplies the definition, and TrureTuring supplies the parameter-three construction and uniqueness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first claimed index n=1 has divisor one and satisfies the assertion. All n≥2 have positive divisor 2n−1. Index zero remains outside the original claim.",
+      "clause": "self-divisibility",
+      "conclusion": "The goal asserts that 2n−1 divides a(n), in the source direction, for every n≥1. The fixed DiagonalExponentSelfDivisibility.hanna_conjecture_a395833 has this same integer divisibility conclusion for parameter 3.",
+      "definitions": "The integer divisor 2 * (n : ℤ) - 1 is the defining exponent at degree n, and PowerSeries.coeff n A is the sequence term a(n). Integer divisibility is expressed with ∣.",
+      "dependencies": "The pinned theorem at lines 125–130 specializes the affine exponent theorem to slope two. Generating_unique and coeff_mk connect its coefficient function a 3 n to the frozen series A.",
+      "hypotheses": "The claim is conditional on the normalized ordinary series and its entire defining equation, as specified in the frozen manuscript. The fixed uniqueness theorem requires exactly those hypotheses.",
+      "nonvacuity": "The parameter-three construction is known to satisfy the hypotheses, and uniqueness identifies its coefficients with every A in the target. Thus the universal conditional genuinely expresses the OEIS conjecture.",
+      "quantifiers": "The source first conjecture and both decoded translations quantify over every integer n≥1. Lean quantifies over n : ℕ with 1 ≤ n, covering precisely all those indices.",
+      "scope_and_credit": "Hanna states the first conjecture at COMMENTS line 200. TrureTuring proves this assertion in DiagonalExponentSelfDivisibility. The separately stated modulo-three conjecture at line 202 has its own fixed declaration in NegativePowerDiagonalModPrime.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a92eb918c346a3b3efce7d697796047b88e4c4c026b31eb88c9f2a617375780d",
+  "repository": "lean4human/L4H-20261210-100905-A8BB-oeis-a395833-diagonal-exponent-self-divisibility",
+  "reviewer_operation": "site-review-kNvJLA3gUmgmc2nqNpHlqlkXaMqc2bkVaEpvrKPZgas",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived OEIS heading (line 131), initial terms and OFFSET (lines 148 and 184), EXAMPLE (lines 250–268), PARI program (line 298), and first COMMENTS conjecture (line 200) account for the complete normalized sequence definition and all quantified hypotheses and conclusion. The frozen README reproduces the English publication content, and both decoded language variants preserve the same mathematical statement. Fixed existence and uniqueness at parameter three identify the normalized sequence. The second conjecture on line 202 is a separately stated question and has its own fixed theorem. The AUTHOR field on line 356 supports the entry attribution and source year.",
+  "source_digest": "e3e7b3175739325ec11377f9ebd57243ac7b20d7f84ad01df14d1032946d0ab2",
+  "target_id": "proposition"
+}
