@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-100905-A8BB-oeis-a395833-diagonal-exponent-self-divisibility",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For the sequence defined below, prove or disprove the claim that\n$$\n2n-1\\mid a(n) \\qquad\\text{for every integer }n\\ge 1.\n$$",
+          "title": "Hanna’s diagonal-exponent divisibility conjecture (OEIS A395833)",
+          "value": "The exponent $2n-1$ in the defining substitution also appears as a proposed divisor of the integer coefficient $a(n)$. The conjecture connects the degree-dependent substitution to the arithmetic of the generated sequence."
+        },
+        "zh": {
+          "statement": "证明或否证下述数列的整除猜想。对每个整数 $n\\ge 1$，是否都有\n$$\n2n-1\\mid a(n) \\,?\n$$",
+          "title": "Hanna 的对角指数整除猜想（OEIS A395833）",
+          "value": "猜想把定义代入式中随次数变化的指数 $2n-1$ 与所生成数列的算术性质联系起来，断言这个指数整除对应的整数系数 $a(n)$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "COMMENTS, first conjecture, “(2*n-1) divides a(n) for n >= 1.” The entry heading gives the defining equation, and EXAMPLE and PROG give the normalization a(0) = a(1) = 1.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna stated the conjecture and supplied initial terms and a PARI implementation in OEIS A395833. The TrureTuring team proved the conjecture as the slope-two instance of its affine-exponent divisibility theorem.",
+        "revision": "67fa344520c050a4b9105e1bb991333ba222123e",
+        "sha256": "e3e7b3175739325ec11377f9ebd57243ac7b20d7f84ad01df14d1032946d0ab2"
+      },
+      "state": "preparing",
+      "target_digest": "a8109f8416b5b67b5ab8225100228bb2c54178662d6a4e0ead79deb44287ef89"
+    }
+  }
 }
