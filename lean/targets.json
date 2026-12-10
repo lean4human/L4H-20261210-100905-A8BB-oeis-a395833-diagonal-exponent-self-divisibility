@@ -24,6 +24,30 @@
           "value": "猜想把定义代入式中随次数变化的指数 $2n-1$ 与所生成数列的算术性质联系起来，断言这个指数整除对应的整数系数 $a(n)$。"
         }
       },
+      "review": {
+        "boundary_cases": "Degree zero and degree one have coefficient one. The vanishing requirement starts at degree two. Divisibility starts at degree one, where the divisor equals one. The inverse is valid because the degree-zero coefficient is one.",
+        "correspondence": {
+          "conclusion": "For every natural n with 1 ≤ n, the integer 2*n−1 divides coeff n A. The source and both language statements use this divisor and the same full range.",
+          "correspondence": "Generating_equation at p=3 supplies existence and generating_unique at p=3 identifies every normalized series. On the range n>1 the exponent (p−1)(n−1)+1 equals 2n−1, so the fixed theorem for a 3 n corresponds to the manuscript and frozen target.",
+          "definitions": "A(x) is the normalized ordinary generating series in ℤ[[x]]. Lean represents it by PowerSeries ℤ, uses coeff for a(n), and substitutes X times the indicated power of invOfUnit A 1.",
+          "hypotheses": "Both initial values are one, as confirmed by the examples and PARI initialization. For every n>1 the coefficient of degree n of the prescribed composition is zero. These match the three antecedents of the frozen target.",
+          "reviewer": "site-review-kNvJLA3gUmgmc2nqNpHlqlkXaMqc2bkVaEpvrKPZgas",
+          "scope": "This target is the first conjecture of A395833. The second conjecture about divisibility by three is an independent source item supported by NegativePowerDiagonalModPrime.hanna_conjecture_a395833. A266489 C2 is a cross-reference to a different sequence.",
+          "source_statement": "OEIS A395833, COMMENTS first conjecture (archived HTML line 200) states that (2*n-1) divides a(n) for n >= 1. The heading at line 131 defines the vanishing diagonal."
+        },
+        "dependencies": "The frozen target imports Mathlib.RingTheory.PowerSeries.Substitution and Mathlib.RingTheory.PowerSeries.Inverse. Source identification and the subsequent proof use the fixed TrureTuring construction and slope-two theorem.",
+        "domains": "All series coefficients lie in ℤ. Coefficient indices are natural numbers, with the diagonal hypothesis restricted to n>1 and the conclusion to n≥1. These are equivalent to the corresponding integer ranges in the prose.",
+        "evidence": {
+          "audit_sha256": "d8ee88b136cfbaf8c4f8b42838f6bdb28067e35d11d27e07905af228a6824de5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a92eb918c346a3b3efce7d697796047b88e4c4c026b31eb88c9f2a617375780d"
+        },
+        "nonvacuity": "The fixed NegativePowerDiagonalModPrime.generating_equation with p=3 supplies an admissible normalized integer series, and generating_unique with p=3 establishes its uniqueness.",
+        "preparer": "site-publication-67fa344520c050a4b9105e1bb991333ba222123e",
+        "reviewer": "site-review-kNvJLA3gUmgmc2nqNpHlqlkXaMqc2bkVaEpvrKPZgas",
+        "source_sha256": "e3e7b3175739325ec11377f9ebd57243ac7b20d7f84ad01df14d1032946d0ab2",
+        "target_digest": "a8109f8416b5b67b5ab8225100228bb2c54178662d6a4e0ead79deb44287ef89"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "67fa344520c050a4b9105e1bb991333ba222123e",
         "sha256": "e3e7b3175739325ec11377f9ebd57243ac7b20d7f84ad01df14d1032946d0ab2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a8109f8416b5b67b5ab8225100228bb2c54178662d6a4e0ead79deb44287ef89"
     }
   }
